@@ -1,0 +1,42 @@
+type User @table {
+  email: String!
+  displayName: String!
+  avatarUrl: String
+  bio: String
+}
+
+type Roadmap @table {
+  title: String!
+  description: String
+  owner: User!
+}
+
+type Milestone @table {
+  title: String!
+  orderIndex: Int!
+  status: String!
+  roadmap: Roadmap!
+}
+
+type Task @table {
+  title: String!
+  dueDate: Date!
+  isCompleted: Boolean!
+  milestone: Milestone!
+}
+
+type Project @table {
+  title: String!
+  repositoryUrl: String!
+  status: String!
+  techStack: String
+  owner: User!
+  relatedMilestone: Milestone
+}
+
+type ProgressLog @table {
+  timestamp: Timestamp!
+  hoursSpent: Float!
+  milestone: Milestone!
+  user: User!
+}

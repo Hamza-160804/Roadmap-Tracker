@@ -1,0 +1,153 @@
+mutation CreateUser @auth(level: USER) {
+  user_insert(data: { id_expr: "auth.uid", email: "user@example.com", displayName: "New User" })
+}
+
+mutation UpdateCurrentUser @auth(level: USER) {
+  user_update(key: { id_expr: "auth.uid" }, data: { displayName: "Updated Name" })
+}
+
+mutation DeleteCurrentUser @auth(level: USER) {
+  user_delete(key: { id_expr: "auth.uid" })
+}
+
+query GetCurrentUser @auth(level: USER) {
+  user(key: { id_expr: "auth.uid" }) {
+    email
+    displayName
+    bio
+  }
+}
+
+query ListAllUsers @auth(level: PUBLIC, insecureReason: "Public directory of users") {
+  users {
+    displayName
+    avatarUrl
+  }
+}
+
+mutation CreateRoadmap @auth(level: USER) {
+  roadmap_insert(data: { title: "My Roadmap", owner: { id_expr: "auth.uid" } })
+}
+
+mutation UpdateRoadmap($id: UUID!, $title: String!) @auth(level: USER) {
+  roadmap_update(key: { id: $id }, data: { title: $title })
+}
+
+mutation DeleteRoadmap($id: UUID!) @auth(level: USER) {
+  roadmap_delete(key: { id: $id })
+}
+
+query GetRoadmap($id: UUID!) @auth(level: PUBLIC, insecureReason: "Publicly visible roadmaps") {
+  roadmap(id: $id) {
+    title
+    description
+  }
+}
+
+query ListRoadmaps @auth(level: PUBLIC, insecureReason: "Publicly visible roadmaps") {
+  roadmaps {
+    title
+  }
+}
+
+mutation CreateMilestone($roadmapId: UUID!, $title: String!) @auth(level: USER) {
+  milestone_insert(data: { title: $title, orderIndex: 1, status: "Active", roadmapId: $roadmapId })
+}
+
+mutation UpdateMilestone($id: UUID!, $status: String!) @auth(level: USER) {
+  milestone_update(key: { id: $id }, data: { status: $status })
+}
+
+mutation DeleteMilestone($id: UUID!) @auth(level: USER) {
+  milestone_delete(key: { id: $id })
+}
+
+query GetMilestone($id: UUID!) @auth(level: PUBLIC, insecureReason: "Publicly visible milestones") {
+  milestone(id: $id) {
+    title
+    status
+  }
+}
+
+query ListMilestones($roadmapId: UUID!) @auth(level: PUBLIC, insecureReason: "Publicly visible milestones") {
+  milestones(where: { roadmapId: { eq: $roadmapId } }) {
+    title
+  }
+}
+
+mutation CreateTask($milestoneId: UUID!, $title: String!) @auth(level: USER) {
+  task_insert(data: { title: $title, dueDate: "2025-01-01", isCompleted: false, milestoneId: $milestoneId })
+}
+
+mutation UpdateTask($id: UUID!, $isCompleted: Boolean!) @auth(level: USER) {
+  task_update(key: { id: $id }, data: { isCompleted: $isCompleted })
+}
+
+mutation DeleteTask($id: UUID!) @auth(level: USER) {
+  task_delete(key: { id: $id })
+}
+
+query GetTask($id: UUID!) @auth(level: PUBLIC, insecureReason: "Publicly visible tasks") {
+  task(id: $id) {
+    title
+    isCompleted
+  }
+}
+
+query ListTasks($milestoneId: UUID!) @auth(level: PUBLIC, insecureReason: "Publicly visible tasks") {
+  tasks(where: { milestoneId: { eq: $milestoneId } }) {
+    title
+  }
+}
+
+mutation CreateProject($title: String!) @auth(level: USER) {
+  project_insert(data: { title: $title, repositoryUrl: "https://github.com/...", status: "In Progress", ownerId_expr: "auth.uid" })
+}
+
+mutation UpdateProject($id: UUID!, $status: String!) @auth(level: USER) {
+  project_update(key: { id: $id }, data: { status: $status })
+}
+
+mutation DeleteProject($id: UUID!) @auth(level: USER) {
+  project_delete(key: { id: $id })
+}
+
+query GetProject($id: UUID!) @auth(level: PUBLIC, insecureReason: "Publicly visible projects") {
+  project(id: $id) {
+    title
+    status
+  }
+}
+
+query ListProjects @auth(level: PUBLIC, insecureReason: "Publicly visible projects") {
+  projects {
+    title
+    repositoryUrl
+  }
+}
+
+mutation CreateProgressLog($milestoneId: UUID!, $hours: Float!) @auth(level: USER) {
+  progressLog_insert(data: { hoursSpent: $hours, timestamp: "2024-05-20T10:00:00Z", milestoneId: $milestoneId, userId_expr: "auth.uid" })
+}
+
+mutation UpdateProgressLog($id: UUID!, $hours: Float!) @auth(level: USER) {
+  progressLog_update(key: { id: $id }, data: { hoursSpent: $hours })
+}
+
+mutation DeleteProgressLog($id: UUID!) @auth(level: USER) {
+  progressLog_delete(key: { id: $id })
+}
+
+query GetProgressLog($id: UUID!) @auth(level: USER) {
+  progressLog(id: $id) {
+    hoursSpent
+    timestamp
+  }
+}
+
+query ListMyProgressLogs @auth(level: USER) {
+  progressLogs(where: { userId: { eq_expr: "auth.uid" } }) {
+    hoursSpent
+    timestamp
+  }
+}

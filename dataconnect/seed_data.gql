@@ -1,0 +1,30 @@
+mutation SeedData @transaction {
+  user_insertMany(data: [
+    { email: "alice@example.com", displayName: "Alice Smith" },
+    { email: "bob@example.com", displayName: "Bob Jones" },
+    { email: "charlie@example.com", displayName: "Charlie Brown" }
+  ])
+  roadmap_insertMany(data: [
+    { title: "Mobile App Roadmap", description: "Q1 goals", owner: { id: "00000000-0000-0000-0000-000000000001" } },
+    { title: "Web Platform", description: "Internal tooling", owner: { id: "00000000-0000-0000-0000-000000000002" } }
+  ])
+  milestone_insertMany(data: [
+    { title: "Design Phase", orderIndex: 1, status: "completed", roadmap: { id: "00000000-0000-0000-0000-000000000001" } },
+    { title: "Beta Release", orderIndex: 2, status: "in-progress", roadmap: { id: "00000000-0000-0000-0000-000000000001" } },
+    { title: "Infrastructure", orderIndex: 1, status: "planned", roadmap: { id: "00000000-0000-0000-0000-000000000002" } }
+  ])
+  task_insertMany(data: [
+    { title: "Setup Figma", dueDate: "2023-10-01", isCompleted: true, milestone: { id: "00000000-0000-0000-0000-000000000001" } },
+    { title: "Review UI components", dueDate: "2023-10-15", isCompleted: false, milestone: { id: "00000000-0000-0000-0000-000000000001" } },
+    { title: "Setup CI/CD", dueDate: "2023-11-01", isCompleted: false, milestone: { id: "00000000-0000-0000-0000-000000000003" } }
+  ])
+  project_insertMany(data: [
+    { title: "Alpha Project", repositoryUrl: "https://github.com/org/alpha", status: "active", owner: { id: "00000000-0000-0000-0000-000000000001" } },
+    { title: "Beta Project", repositoryUrl: "https://github.com/org/beta", status: "active", owner: { id: "00000000-0000-0000-0000-000000000002" } }
+  ])
+  progressLog_insertMany(data: [
+    { timestamp: "2023-10-02T10:00:00Z", hoursSpent: 4.5, milestone: { id: "00000000-0000-0000-0000-000000000001" }, user: { id: "00000000-0000-0000-0000-000000000001" } },
+    { timestamp: "2023-10-03T09:00:00Z", hoursSpent: 2.0, milestone: { id: "00000000-0000-0000-0000-000000000001" }, user: { id: "00000000-0000-0000-0000-000000000002" } },
+    { timestamp: "2023-10-05T14:00:00Z", hoursSpent: 5.0, milestone: { id: "00000000-0000-0000-0000-000000000002" }, user: { id: "00000000-0000-0000-0000-000000000003" } }
+  ])
+}
